@@ -1,0 +1,21 @@
+{
+  "name": "smartfood-frontend",
+  "private": true,
+  "version": "0.0.1",
+  "engines": { "node": ">=20", "pnpm": ">=9" },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:customer": "turbo run dev --filter=@smartfood/customer",
+    "dev:vendor": "turbo run dev --filter=@smartfood/vendor",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,css}\""
+  },
+  "devDependencies": {
+    "prettier": "3.3.3",
+    "turbo": "2.2.3",
+    "typescript": "5.6.3"
+  },
+  "packageManager": "pnpm@9.12.3"
+}
