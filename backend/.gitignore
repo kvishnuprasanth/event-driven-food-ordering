@@ -5,6 +5,7 @@ target/
 .idea/
 *.iml
 .DS_Store
+
+# Local secrets
+.env
 application-local.yml
-food-order-notification.postman_collection.json
-Vishnu_Prasanth_Resume.tex
