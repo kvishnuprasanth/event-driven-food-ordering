@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: food-order-notification
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/kitchendb}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:foodorder}
+    password: ${DB_PASSWORD:foodorder123}
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+    consumer:
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.foodorder.*"
+        spring.json.value.default.type: com.foodorder.order.model.OrderEvent
+        spring.json.use.type.headers: false
+
+    listener:
+      ack-mode: RECORD
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    expiration: 86400000   # 24 hours in ms
+
+  kafka:
+    topics:
+      order-events: order-events
+      order-status: order-status
+      order-events-dlt: order-events.DLT
+      order-status-dlt: order-status.DLT

@@ -1,0 +1,10 @@
+target/
+*.class
+*.jar
+*.war
+.idea/
+*.iml
+.DS_Store
+application-local.yml
+food-order-notification.postman_collection.json
+Vishnu_Prasanth_Resume.tex
