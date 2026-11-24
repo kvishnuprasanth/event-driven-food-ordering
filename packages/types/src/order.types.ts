@@ -25,13 +25,15 @@ export interface PlaceOrderResponse {
   message: string;
 }
 
-// Payload pushed over STOMP (/topic/orders/...)
+// Mirrors backend OrderSocketPayload pushed over STOMP (/topic/orders/...)
 export interface OrderSocketPayload {
   orderId: string;
   customerId: string;
   restaurantId: string;
+  storeName?: string;
+  vendorId?: string;
   items: string[];
   totalAmount: number;
   status: OrderStatus;
-  eventTimestamp: string;
+  receivedAt: string;
 }

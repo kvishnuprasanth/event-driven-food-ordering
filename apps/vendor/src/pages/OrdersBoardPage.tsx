@@ -24,7 +24,7 @@ export default function OrdersBoardPage() {
     );
   }, [user]);
 
-  const list = Object.values(orders).sort((a, b) => b.eventTimestamp.localeCompare(a.eventTimestamp));
+  const list = Object.values(orders).sort((a, b) => (b.receivedAt ?? '').localeCompare(a.receivedAt ?? ''));
 
   return (
     <div className="min-h-screen">
