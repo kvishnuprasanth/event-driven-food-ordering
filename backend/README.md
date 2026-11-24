@@ -1,4 +1,4 @@
-# Food Order Notification System
+# SmartFood Backend
 
 A real-time food order pipeline built with **Apache Kafka** and **Spring Boot**, modelled on how platforms like Swiggy and Zomato process order events. Three decoupled consumer groups handle kitchen processing, customer notifications, and live analytics — all reading from the same Kafka stream independently.
 
@@ -59,12 +59,14 @@ HTTP Client
 
 | Layer | Technology |
 |---|---|
-| Language | Java 17 |
+| Language | Java 21 |
 | Framework | Spring Boot 3.4 |
-| Messaging | Apache Kafka (Confluent 7.6) |
-| Persistence | Spring Data JPA + PostgreSQL 16 |
+| Messaging | Apache Kafka 3.8 (KRaft, no ZooKeeper) |
+| Persistence | Spring Data JPA + PostgreSQL 16 (Supabase in deployment) |
+| Migrations | Flyway |
+| Cache / payment keys | Redis 7 (AOF persistence) |
 | Serialization | Jackson (JSON) |
-| Infra | Docker Compose |
+| Infra | Docker Compose (local), Dockerfile (deployment) |
 | Build | Maven |
 
 ---
@@ -125,45 +127,54 @@ src/main/java/com/foodorder/
 ## Prerequisites
 
 - Docker + Docker Compose
-- Java 17+
-- Maven 3.8+
+- Java 21
+- Maven 3.9+
 
 ---
 
 ## Getting Started
 
-### 1. Clone the repo
+Run these from the `backend/` directory.
+
+### 1. Configure secrets
 
 ```bash
-git clone https://github.com/<your-username>/food-order-notification.git
-cd food-order-notification
+cp .env.example .env
+# then set JWT_SECRET (openssl rand -base64 32)
 ```
+
+The app reads `backend/.env` automatically; in deployment the same keys come from
+environment variables. It refuses to start without `JWT_SECRET` and `DB_PASSWORD`.
+
+To use **Supabase** instead of local Postgres, switch the `DB_*` values to the
+Session pooler connection (port `5432`, not the `6543` transaction pooler).
 
 ### 2. Start infrastructure
 
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 This starts:
-- **ZooKeeper** on port `2181`
-- **Kafka** on port `9092`
+- **Kafka** (KRaft) on port `9092`
 - **Kafka UI** on port `8090` → http://localhost:8090
 - **PostgreSQL** on port `5432`
+- **Redis** on port `6379`
 
-Wait about 30 seconds for all health checks to pass. You can verify with:
-
-```bash
-docker-compose ps
-```
+If another project already uses a port, override it in `.env`
+(`POSTGRES_PORT`, `KAFKA_PORT`, `REDIS_PORT`) — Compose reads the same file.
 
 ### 3. Run the application
 
 ```bash
-./mvnw spring-boot:run
+mvn spring-boot:run
 ```
 
-Spring Boot will connect to Kafka, create all topics, and run Hibernate `ddl-auto: update` to create the PostgreSQL tables automatically.
+Flyway applies the migrations in `src/main/resources/db/migration`, then Hibernate
+validates the entities against the schema (`ddl-auto: validate`). Schema changes
+always go in a new `V<n>__description.sql` migration.
+
+Health check: http://localhost:8080/actuator/health
 
 ---
 
@@ -264,7 +275,7 @@ Published order-status  | orderId=3f2a1c9e | status=ACCEPTED
 ### PostgreSQL
 
 ```bash
-docker exec -it postgres psql -U foodorder -d kitchendb
+docker exec -it smartfood-postgres psql -U smartfood -d smartfood
 ```
 
 ```sql
@@ -276,9 +287,9 @@ Or connect via **TablePlus** / **pgAdmin**:
 ```
 Host:     localhost
 Port:     5432
-Database: kitchendb
-User:     foodorder
-Password: foodorder123
+Database: smartfood
+User:     smartfood
+Password: smartfood_local
 ```
 
 ### Kafka UI
@@ -337,6 +348,6 @@ Move `AnalyticsConsumer` and `AnalyticsController` into a separate Spring Boot a
 ## Teardown
 
 ```bash
-docker-compose down          # stop containers, keep Postgres volume
-docker-compose down -v       # stop containers AND delete all data
+docker compose down          # stop containers, keep Postgres volume
+docker compose down -v       # stop containers AND delete all data
 ```
