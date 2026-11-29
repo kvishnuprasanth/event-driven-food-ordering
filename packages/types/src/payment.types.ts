@@ -1,15 +1,21 @@
-// Planned payment-service contract (not in the backend yet)
-export type PaymentStatus = 'INITIATED' | 'GATEWAY_CREATED' | 'SUCCESS' | 'FAILED' | 'REFUNDED';
+// Mirrors payment-service (see payment-service/README.md)
+export type PaymentStatus =
+  | 'INITIATED'
+  | 'GATEWAY_CREATED'
+  | 'SUCCESS'
+  | 'FAILED'
+  | 'EXPIRED'
+  | 'REFUNDED';
 
 export interface PaymentIntentRequest {
   orderId: string;
-  amount: number;
+  amount: number; // rupees
 }
 
 export interface PaymentIntentResponse {
   paymentKey: string;
   gatewayOrderId: string;
-  amount: number;
+  amount: number; // paise, passed straight to Razorpay Checkout
   currency: string;
   status: PaymentStatus;
 }

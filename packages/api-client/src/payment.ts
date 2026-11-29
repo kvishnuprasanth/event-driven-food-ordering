@@ -5,7 +5,7 @@ import type {
   PaymentStatusResponse,
 } from '@smartfood/types';
 
-// Planned payment-service endpoints. The Idempotency-Key is generated once per
+// payment-service endpoints. The Idempotency-Key is generated once per
 // checkout attempt and reused on retries so the backend never double-charges.
 export const paymentApi = {
   createIntent: (payload: PaymentIntentRequest, idempotencyKey: string) =>
