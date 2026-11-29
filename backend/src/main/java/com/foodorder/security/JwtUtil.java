@@ -1,5 +1,6 @@
 package com.foodorder.security;
 
+import com.foodorder.user.entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -26,9 +27,14 @@ public class JwtUtil {
     }
 
     public String generateToken(UserDetails userDetails) {
-        return Jwts.builder()
+        var builder = Jwts.builder()
                 .subject(userDetails.getUsername())
-                .claim("role", userDetails.getAuthorities().iterator().next().getAuthority())
+                .claim("role", userDetails.getAuthorities().iterator().next().getAuthority());
+        // uid lets other services (e.g. payment-service) identify the owner without a user lookup
+        if (userDetails instanceof User user) {
+            builder.claim("uid", user.getId());
+        }
+        return builder
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getSigningKey())
