@@ -1,7 +1,35 @@
 # SmartFood
 
-A food ordering platform: customer app, restaurant partner app, and an event-driven
-Spring Boot backend on Kafka, Postgres and Redis.
+A food ordering platform: customer app, restaurant partner app, an event-driven
+Spring Boot backend, and a separate **lossless payment service**, built on Kafka,
+Postgres and Redis.
+
+![Java](https://img.shields.io/badge/Java_21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_3-6DB33F?logo=springboot&logoColor=white)
+![Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?logo=apachekafka&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)
+![React](https://img.shields.io/badge/React_18-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    CA[Customer app] --> BE
+    VA[Vendor app] --> BE
+    CA -- "/api/payments" --> PS
+    BE[backend<br/>auth · stores · orders · kitchen] --> PG[(Postgres)]
+    BE <--> K[[Kafka]]
+    PS[payment-service<br/>lossless payments] --> PG
+    PS --> R[(Redis)]
+    PS --> K
+    PS <--> RZ[Razorpay]
+    BE -- "STOMP WebSocket<br/>live order status" --> VA
+```
+
+**Payments** have their own design doc covering failure handling, verified outage
+tests and the hosting plan: [payment-service/README.md](payment-service/README.md).
 
 ```
 apps/
@@ -12,7 +40,8 @@ packages/
   api-client/   Axios client (one object per domain) + STOMP realtime helper
   ui/           Design tokens (Tailwind preset), base components
 backend/        Spring Boot 3 service — auth, stores, orders, kitchen, notifications
-.github/        CI: frontend typecheck + build, backend build + Docker image
+payment-service/ Spring Boot 3 service — lossless payments (Postgres ledger, Kafka journal, Redis)
+.github/        CI: frontend typecheck + build, backend and payment-service build, tests, Docker images
 ```
 
 ## Quick start
@@ -24,14 +53,20 @@ cp .env.example .env          # set JWT_SECRET
 docker compose up -d
 mvn spring-boot:run           # http://localhost:8080
 
-# 2. Frontend (from the repo root, in another terminal)
+# 2. Payment service (optional, from the repo root in another terminal)
+cd payment-service
+cp .env.example .env          # same JWT_SECRET as the backend
+mvn spring-boot:run           # http://localhost:8081
+
+# 3. Frontend (from the repo root, in another terminal)
 pnpm install
 pnpm dev:customer             # http://localhost:5173
 pnpm dev:vendor               # http://localhost:5174
 ```
 
-Vite proxies `/auth`, `/api`, `/stores`, `/products` and `/ws` to the backend, so no
-CORS setup is needed locally. Override the target with `VITE_PROXY_TARGET`.
+Vite proxies `/api/payments` to payment-service and `/auth`, `/api`, `/stores`,
+`/products` and `/ws` to the backend, so no CORS setup is needed locally. Override
+the targets with `VITE_PAYMENT_PROXY_TARGET` and `VITE_PROXY_TARGET`.
 
 ## Frontend conventions
 
@@ -52,5 +87,9 @@ CORS setup is needed locally. Override the target with `VITE_PROXY_TARGET`.
 
 Checkout generates one `Idempotency-Key` per attempt and reuses it on retries, so
 the payment service can't double-charge. The browser only opens Razorpay
-Checkout; the backend confirms payment via webhook. Only the public
+Checkout; payment-service confirms payment via signed webhook. Only the public
 `VITE_RAZORPAY_KEY_ID` belongs in the frontend — never the key secret.
+
+The payment key is written to Postgres before the gateway is called, then copied
+to Kafka (via a transactional outbox) and Redis, and sent to the gateway as the
+receipt. Full design: [payment-service/README.md](payment-service/README.md).
