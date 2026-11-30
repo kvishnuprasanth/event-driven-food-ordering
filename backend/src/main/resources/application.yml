@@ -4,7 +4,7 @@ server:
 
 spring:
   application:
-    name: smartfood-backend
+    name: food-ordering-backend
 
   # Local development reads secrets from backend/.env (gitignored).
   # In deployment, the same keys come from real environment variables.
@@ -12,8 +12,8 @@ spring:
     import: optional:file:.env[.properties]
 
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/smartfood}
-    username: ${DB_USERNAME:smartfood}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/foodordering}
+    username: ${DB_USERNAME:foodordering}
     password: ${DB_PASSWORD}
     hikari:
       maximum-pool-size: ${DB_POOL_SIZE:10}

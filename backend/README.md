@@ -1,4 +1,4 @@
-# SmartFood Backend
+# Food Ordering — Order Service
 
 A real-time food order pipeline built with **Apache Kafka** and **Spring Boot**, modelled on how platforms like Swiggy and Zomato process order events. Three decoupled consumer groups handle kitchen processing, customer notifications, and live analytics — all reading from the same Kafka stream independently.
 
@@ -275,7 +275,7 @@ Published order-status  | orderId=3f2a1c9e | status=ACCEPTED
 ### PostgreSQL
 
 ```bash
-docker exec -it smartfood-postgres psql -U smartfood -d smartfood
+docker exec -it food-ordering-postgres psql -U foodordering -d foodordering
 ```
 
 ```sql
@@ -287,9 +287,9 @@ Or connect via **TablePlus** / **pgAdmin**:
 ```
 Host:     localhost
 Port:     5432
-Database: smartfood
-User:     smartfood
-Password: smartfood_local
+Database: foodordering
+User:     foodordering
+Password: foodordering_local
 ```
 
 ### Kafka UI

@@ -14,10 +14,10 @@
     </parent>
 
     <groupId>com.foodorder</groupId>
-    <artifactId>smartfood-backend</artifactId>
+    <artifactId>food-ordering-backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>smartfood-backend</name>
-    <description>SmartFood backend — orders, kitchen, notifications and payments</description>
+    <name>food-ordering-backend</name>
+    <description>Food ordering order service — auth, stores, orders, kitchen, notifications</description>
 
     <properties>
         <java.version>21</java.version>

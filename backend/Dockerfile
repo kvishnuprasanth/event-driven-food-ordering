@@ -10,7 +10,7 @@ RUN mvn -q -B -DskipTests package
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 RUN addgroup -S app && adduser -S app -G app
-COPY --from=build /app/target/smartfood-backend-*.jar app.jar
+COPY --from=build /app/target/food-ordering-backend-*.jar app.jar
 USER app
 EXPOSE 8080
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "app.jar"]

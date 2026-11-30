@@ -5,7 +5,7 @@ services:
 
   kafka:
     image: apache/kafka:3.8.0
-    container_name: smartfood-kafka
+    container_name: food-ordering-kafka
     ports:
       - "${KAFKA_PORT:-9092}:9092"
     environment:
@@ -32,24 +32,24 @@ services:
 
   postgres:
     image: postgres:16-alpine
-    container_name: smartfood-postgres
+    container_name: food-ordering-postgres
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     environment:
-      POSTGRES_DB: smartfood
-      POSTGRES_USER: smartfood
-      POSTGRES_PASSWORD: smartfood_local   # local-only credential
+      POSTGRES_DB: foodordering
+      POSTGRES_USER: foodordering
+      POSTGRES_PASSWORD: foodordering_local   # local-only credential
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U smartfood -d smartfood"]
+      test: ["CMD-SHELL", "pg_isready -U foodordering -d foodordering"]
       interval: 5s
       timeout: 5s
       retries: 10
 
   redis:
     image: redis:7.4-alpine
-    container_name: smartfood-redis
+    container_name: food-ordering-redis
     ports:
       - "${REDIS_PORT:-6379}:6379"
     # AOF persistence so in-flight payment keys survive a Redis restart
@@ -64,7 +64,7 @@ services:
 
   kafka-ui:
     image: provectuslabs/kafka-ui:v0.7.2
-    container_name: smartfood-kafka-ui
+    container_name: food-ordering-kafka-ui
     depends_on:
       kafka:
         condition: service_healthy
