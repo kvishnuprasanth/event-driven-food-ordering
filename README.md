@@ -1,4 +1,6 @@
-# SmartFood
+# Event-Driven Food Ordering System
+
+> Kafka order pipeline · lossless payments · real-time tracking
 
 A food ordering platform: customer app, restaurant partner app, an event-driven
 Spring Boot backend, and a separate **lossless payment service**, built on Kafka,
@@ -71,7 +73,7 @@ the targets with `VITE_PAYMENT_PROXY_TARGET` and `VITE_PROXY_TARGET`.
 ## Frontend conventions
 
 - pnpm + Turborepo workspace; apps consume the shared packages from source.
-- API calls only through `@smartfood/api-client`; server state via React Query.
+- API calls only through `@food-ordering/api-client`; server state via React Query.
 - Client state (auth, cart) in persisted Zustand stores under `src/store`.
 - Colors come from CSS variables in `packages/ui/src/globals.css`; light and dark
   share the same tokens. Primary is orange `#F97316`.

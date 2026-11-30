@@ -1,6 +1,6 @@
 # Payment Service — lossless payments
 
-A standalone Spring Boot service that takes payments for SmartFood orders and
+A standalone Spring Boot service that takes payments for food orders and
 **never loses a payment key**: any single component (the service itself, Kafka,
 Redis, the network, the gateway's webhook delivery) can fail at any moment and
 every rupee is still accounted for.
