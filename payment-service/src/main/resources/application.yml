@@ -10,8 +10,8 @@ spring:
     import: optional:file:.env[.properties]
 
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/smartfood}
-    username: ${DB_USERNAME:smartfood}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/foodordering}
+    username: ${DB_USERNAME:foodordering}
     password: ${DB_PASSWORD}
     hikari:
       schema: payments   # also applies to native queries (outbox SKIP LOCKED)

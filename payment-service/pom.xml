@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.smartfood</groupId>
+    <groupId>com.foodordering</groupId>
     <artifactId>payment-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>payment-service</name>
