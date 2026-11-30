@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
-import { authApi } from '@smartfood/api-client';
-import type { RegisterRequest } from '@smartfood/types';
-import { Button, Input, Label } from '@smartfood/ui';
+import { authApi } from '@food-ordering/api-client';
+import type { RegisterRequest } from '@food-ordering/types';
+import { Button, Input, Label } from '@food-ordering/ui';
 import { useAuthStore } from '@/store/auth.store';
 import { errorMessage } from '@/lib/errors';
 

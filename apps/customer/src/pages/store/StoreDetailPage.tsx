@@ -1,8 +1,8 @@
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Minus, Plus } from 'lucide-react';
-import { productApi, storeApi } from '@smartfood/api-client';
-import { Badge, Button, Card, Skeleton, formatPrice } from '@smartfood/ui';
+import { productApi, storeApi } from '@food-ordering/api-client';
+import { Badge, Button, Card, Skeleton, formatPrice } from '@food-ordering/ui';
 import { useCartStore } from '@/store/cart.store';
 import CartBar from './CartBar';
 

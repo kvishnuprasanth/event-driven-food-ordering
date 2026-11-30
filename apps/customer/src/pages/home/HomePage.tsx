@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { MapPin, Search, Store as StoreIcon } from 'lucide-react';
-import { storeApi } from '@smartfood/api-client';
-import { Card, Input, Skeleton } from '@smartfood/ui';
+import { storeApi } from '@food-ordering/api-client';
+import { Card, Input, Skeleton } from '@food-ordering/ui';
 
 export default function HomePage() {
   const [query, setQuery] = useState('');

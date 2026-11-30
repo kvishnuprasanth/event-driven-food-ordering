@@ -48,7 +48,7 @@ export async function openRazorpay(opts: {
       order_id: opts.gatewayOrderId,
       amount: opts.amount,
       currency: opts.currency,
-      name: 'SmartFood',
+      name: 'Food Ordering',
       notes: { paymentKey: opts.paymentKey },
       theme: { color: '#F97316' },
       handler: () => resolve('completed'),

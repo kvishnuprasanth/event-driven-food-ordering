@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { Moon, ShoppingBag, LogOut, UtensilsCrossed } from 'lucide-react';
-import { Button, cn } from '@smartfood/ui';
+import { Button, cn } from '@food-ordering/ui';
 import { useAuthStore } from '@/store/auth.store';
 import { selectCartCount, useCartStore } from '@/store/cart.store';
 import { toggleTheme } from '@/lib/theme';
@@ -15,7 +15,7 @@ export default function AppLayout() {
         <div className="container flex h-16 items-center justify-between">
           <Link to="/" className="flex items-center gap-2 text-lg font-bold">
             <UtensilsCrossed className="h-6 w-6 text-primary" />
-            SmartFood
+            Food Ordering
           </Link>
           <nav className="flex items-center gap-1">
             <NavLink

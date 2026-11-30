@@ -1,6 +1,6 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { Skeleton } from '@smartfood/ui';
+import { Skeleton } from '@food-ordering/ui';
 import { useAuthStore } from '@/store/auth.store';
 import { initTheme } from '@/lib/theme';
 import AppLayout from '@/components/layouts/AppLayout';

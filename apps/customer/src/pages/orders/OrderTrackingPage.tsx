@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, Circle } from 'lucide-react';
-import { subscribeTopic, topics } from '@smartfood/api-client';
-import type { OrderSocketPayload, OrderStatus } from '@smartfood/types';
-import { Button, Card, cn } from '@smartfood/ui';
+import { subscribeTopic, topics } from '@food-ordering/api-client';
+import type { OrderSocketPayload, OrderStatus } from '@food-ordering/types';
+import { Button, Card, cn } from '@food-ordering/ui';
 import { useAuthStore } from '@/store/auth.store';
 
 const STEPS: { status: OrderStatus; label: string }[] = [

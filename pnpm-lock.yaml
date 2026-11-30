@@ -20,13 +20,13 @@ importers:
 
   apps/customer:
     dependencies:
-      '@smartfood/api-client':
+      '@food-ordering/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@smartfood/types':
+      '@food-ordering/types':
         specifier: workspace:*
         version: link:../../packages/types
-      '@smartfood/ui':
+      '@food-ordering/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
@@ -78,13 +78,13 @@ importers:
 
   apps/vendor:
     dependencies:
-      '@smartfood/api-client':
+      '@food-ordering/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@smartfood/types':
+      '@food-ordering/types':
         specifier: workspace:*
         version: link:../../packages/types
-      '@smartfood/ui':
+      '@food-ordering/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
@@ -133,7 +133,7 @@ importers:
 
   packages/api-client:
     dependencies:
-      '@smartfood/types':
+      '@food-ordering/types':
         specifier: workspace:*
         version: link:../types
       '@stomp/stompjs':

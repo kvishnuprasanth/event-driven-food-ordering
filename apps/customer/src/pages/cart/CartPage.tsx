@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Minus, Plus, ShoppingBag } from 'lucide-react';
-import { Button, Card, CardContent, CardHeader, CardTitle, formatPrice } from '@smartfood/ui';
+import { Button, Card, CardContent, CardHeader, CardTitle, formatPrice } from '@food-ordering/ui';
 import { selectCartTotal, useCartStore } from '@/store/cart.store';
 import { DELIVERY_FEE } from '@/lib/pricing';
 

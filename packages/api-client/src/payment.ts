@@ -3,7 +3,7 @@ import type {
   PaymentIntentRequest,
   PaymentIntentResponse,
   PaymentStatusResponse,
-} from '@smartfood/types';
+} from '@food-ordering/types';
 
 // payment-service endpoints. The Idempotency-Key is generated once per
 // checkout attempt and reused on retries so the backend never double-charges.

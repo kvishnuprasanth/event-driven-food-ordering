@@ -1,4 +1,4 @@
-import { configureApiClient } from '@smartfood/api-client';
+import { configureApiClient } from '@food-ordering/api-client';
 import { useAuthStore } from '@/store/auth.store';
 
 configureApiClient({

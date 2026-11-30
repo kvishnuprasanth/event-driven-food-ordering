@@ -1,5 +1,5 @@
 import { getApiClient } from './axios';
-import type { Store } from '@smartfood/types';
+import type { Store } from '@food-ordering/types';
 
 export const storeApi = {
   list: () => getApiClient().get<Store[]>('/stores'),

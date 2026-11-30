@@ -1,5 +1,5 @@
 {
-  "name": "@smartfood/types",
+  "name": "@food-ordering/types",
   "version": "0.0.1",
   "private": true,
   "type": "module",

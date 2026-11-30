@@ -1,4 +1,4 @@
-const KEY = 'smartfood-theme';
+const KEY = 'food-ordering-theme';
 
 export function initTheme() {
   let stored: string | null = null;

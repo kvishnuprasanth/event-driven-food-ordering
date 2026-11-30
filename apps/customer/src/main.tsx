@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import '@smartfood/ui/globals.css';
+import '@food-ordering/ui/globals.css';
 import './lib/api';
 import App from './App';
 

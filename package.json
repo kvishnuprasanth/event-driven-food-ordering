@@ -1,12 +1,12 @@
 {
-  "name": "smartfood-frontend",
+  "name": "food-ordering-frontend",
   "private": true,
   "version": "0.0.1",
   "engines": { "node": ">=20", "pnpm": ">=9" },
   "scripts": {
     "dev": "turbo run dev",
-    "dev:customer": "turbo run dev --filter=@smartfood/customer",
-    "dev:vendor": "turbo run dev --filter=@smartfood/vendor",
+    "dev:customer": "turbo run dev --filter=@food-ordering/customer",
+    "dev:vendor": "turbo run dev --filter=@food-ordering/vendor",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",

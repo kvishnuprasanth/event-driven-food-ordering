@@ -1,5 +1,5 @@
 import { getApiClient } from './axios';
-import type { AuthResponse, LoginRequest, RegisterRequest } from '@smartfood/types';
+import type { AuthResponse, LoginRequest, RegisterRequest } from '@food-ordering/types';
 
 export const authApi = {
   login: (payload: LoginRequest) => getApiClient().post<AuthResponse>('/auth/login', payload),

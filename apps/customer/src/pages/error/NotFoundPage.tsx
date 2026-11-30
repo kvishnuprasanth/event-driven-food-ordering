@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Button } from '@smartfood/ui';
+import { Button } from '@food-ordering/ui';
 
 export default function NotFoundPage() {
   return (

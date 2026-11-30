@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { AuthResponse, SessionUser } from '@smartfood/types';
+import type { AuthResponse, SessionUser } from '@food-ordering/types';
 
 interface AuthState {
   accessToken: string | null;
@@ -20,6 +20,6 @@ export const useAuthStore = create<AuthState>()(
         set({ accessToken: token, user: { userId, email, role }, isAuthenticated: true }),
       logout: () => set({ accessToken: null, user: null, isAuthenticated: false }),
     }),
-    { name: 'smartfood-vendor-auth' },
+    { name: 'food-ordering-vendor-auth' },
   ),
 );

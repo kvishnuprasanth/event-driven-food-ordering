@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatPrice } from '@smartfood/ui';
+import { formatPrice } from '@food-ordering/ui';
 import { selectCartCount, selectCartTotal, useCartStore } from '@/store/cart.store';
 
 export default function CartBar() {

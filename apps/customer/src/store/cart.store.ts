@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { CartItem, Product } from '@smartfood/types';
+import type { CartItem, Product } from '@food-ordering/types';
 
 interface CartState {
   storeId: string | null;
@@ -36,7 +36,7 @@ export const useCartStore = create<CartState>()(
         }),
       clear: () => set({ items: [], storeId: null }),
     }),
-    { name: 'smartfood-cart' },
+    { name: 'food-ordering-cart' },
   ),
 );
 

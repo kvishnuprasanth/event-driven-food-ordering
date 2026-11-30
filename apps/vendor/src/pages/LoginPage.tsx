@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { Store } from 'lucide-react';
-import { authApi } from '@smartfood/api-client';
-import { Button, Card, Input, Label } from '@smartfood/ui';
+import { authApi } from '@food-ordering/api-client';
+import { Button, Card, Input, Label } from '@food-ordering/ui';
 import { useAuthStore } from '@/store/auth.store';
 import { errorMessage } from '@/lib/errors';
 
@@ -30,7 +30,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm p-6">
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="flex items-center gap-2 text-xl font-bold">
-            <Store className="h-6 w-6 text-primary" /> SmartFood Partner
+            <Store className="h-6 w-6 text-primary" /> Food Ordering Partner
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>

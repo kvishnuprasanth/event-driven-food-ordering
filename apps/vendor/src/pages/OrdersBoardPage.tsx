@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { LogOut, Moon } from 'lucide-react';
-import { subscribeTopic, topics } from '@smartfood/api-client';
-import type { OrderSocketPayload, OrderStatus } from '@smartfood/types';
-import { Badge, Button, Card, formatPrice, type BadgeProps } from '@smartfood/ui';
+import { subscribeTopic, topics } from '@food-ordering/api-client';
+import type { OrderSocketPayload, OrderStatus } from '@food-ordering/types';
+import { Badge, Button, Card, formatPrice, type BadgeProps } from '@food-ordering/ui';
 import { useAuthStore } from '@/store/auth.store';
 import { toggleTheme } from '@/lib/theme';
 
