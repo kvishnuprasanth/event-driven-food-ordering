@@ -67,7 +67,7 @@ jobs:
           java-version: '21'
           cache: maven
       - run: mvn -B verify
-      - run: docker build -t smartfood-backend:ci .
+      - run: docker build -t food-ordering-backend:ci .
 
   payment-service:
     needs: changes
@@ -84,4 +84,4 @@ jobs:
           java-version: '21'
           cache: maven
       - run: mvn -B verify
-      - run: docker build -t smartfood-payment-service:ci .
+      - run: docker build -t food-ordering-payment-service:ci .
